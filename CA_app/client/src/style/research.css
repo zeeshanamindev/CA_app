@@ -1,0 +1,55 @@
+/* src/styles/research.css */
+.research-breadcrumb-bg {
+  background:
+    radial-gradient(ellipse 80% 90% at 88% 15%, rgba(27, 78, 150, 0.92) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 70% at 12% 85%, rgba(109, 40, 217, 0.22) 0%, transparent 55%),
+    linear-gradient(135deg, #081c3b 0%, #0e2c59 55%, #123870 100%);
+}
+
+.research-paper-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.research-paper-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 55px -16px rgba(14, 44, 89, 0.16);
+}
+
+.research-accent-bar {
+  background: linear-gradient(90deg, #dfb14b 0%, #e5c168 40%, #1b4e96 75%, #0e2c59 100%);
+}
+
+.research-cta-banner {
+  background:
+    radial-gradient(ellipse 70% 100% at 92% 50%, rgba(27, 78, 150, 0.85) 0%, transparent 65%),
+    linear-gradient(135deg, #081c3b 0%, #0e2c59 60%, #143a73 100%);
+}
+
+.research-glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.research-input {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.research-input:focus {
+  border-color: #1b4e96;
+  box-shadow: 0 0 0 4px rgba(27, 78, 150, 0.12);
+  outline: none;
+}
+
+.research-sub-card {
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.research-sub-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(27, 78, 150, 0.3);
+  box-shadow: 0 14px 30px -14px rgba(14, 44, 89, 0.14);
+}

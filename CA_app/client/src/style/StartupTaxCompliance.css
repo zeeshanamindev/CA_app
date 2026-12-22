@@ -1,0 +1,73 @@
+/* src/styles/incorporation.css */
+.inc-breadcrumb-bg {
+  background:
+    radial-gradient(ellipse 80% 90% at 88% 15%, rgba(27, 78, 150, 0.92) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 70% at 12% 85%, rgba(109, 40, 217, 0.22) 0%, transparent 55%),
+    linear-gradient(135deg, #081c3b 0%, #0e2c59 55%, #123870 100%);
+}
+
+.inc-glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.inc-card-3d {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+}
+
+.inc-card-3d:hover {
+  transform: translateY(-6px);
+  border-color: rgba(223, 177, 75, 0.65);
+  box-shadow: 0 22px 44px -14px rgba(14, 44, 89, 0.15);
+}
+
+.inc-tier-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.inc-tier-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -15px rgba(14, 44, 89, 0.16);
+}
+
+.inc-image-frame {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+}
+
+.inc-image-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 55px -16px rgba(14, 44, 89, 0.25);
+}
+
+.inc-accent-bar {
+  background: linear-gradient(90deg, #dfb14b 0%, #e5c168 40%, #1b4e96 75%, #0e2c59 100%);
+}
+
+.inc-dark-banner {
+  background:
+    radial-gradient(ellipse 75% 100% at 85% 20%, rgba(27, 78, 150, 0.9) 0%, transparent 65%),
+    linear-gradient(135deg, #081c3b 0%, #0e2c59 55%, #123870 100%);
+}
+
+.inc-input {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.inc-input:focus {
+  border-color: #1b4e96;
+  box-shadow: 0 0 0 4px rgba(27, 78, 150, 0.12);
+  outline: none;
+}
+
+.inc-table-row {
+  transition: background-color 0.2s ease;
+}
+
+.inc-table-row:hover {
+  background-color: #f4f8ff;
+}

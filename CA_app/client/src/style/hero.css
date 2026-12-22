@@ -1,0 +1,154 @@
+/* src/styles/hero.css */
+@keyframes hero-orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+}
+
+@keyframes hero-orb-drift-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 20px, 0) scale(1.06);
+  }
+}
+
+@keyframes hero-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes hero-float-reverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.hero-bg-mesh {
+  background:
+    radial-gradient(ellipse 85% 75% at 74% 30%, #1b4e96 0%, #103266 46%, #071936 100%);
+}
+
+.hero-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+}
+
+.hero-orb-blue {
+  animation: hero-orb-drift 13s ease-in-out infinite;
+}
+
+.hero-orb-purple {
+  animation: hero-orb-drift-alt 15s ease-in-out infinite;
+}
+
+.hero-orb-gold {
+  animation: hero-orb-drift 17s ease-in-out infinite;
+}
+
+.hero-float-badge-top {
+  animation: hero-float-slow 5.5s ease-in-out infinite;
+}
+
+.hero-float-badge-bottom {
+  animation: hero-float-reverse 6.2s ease-in-out infinite;
+}
+
+.hero-glass-badge {
+  background: linear-gradient(135deg, rgba(16, 42, 82, 0.84) 0%, rgba(10, 28, 56, 0.92) 100%);
+  border: 1px solid rgba(229, 193, 104, 0.35);
+  box-shadow:
+    0 18px 38px -10px rgba(3, 12, 28, 0.55),
+    0 0 22px rgba(59, 130, 246, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hero-image-3d {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s ease;
+  box-shadow:
+    0 28px 60px -18px rgba(4, 14, 34, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.hero-image-3d:hover {
+  transform: perspective(1200px) rotateY(-2deg) rotateX(1.5deg) translateY(-4px);
+  box-shadow:
+    0 34px 70px -18px rgba(4, 14, 34, 0.78),
+    0 0 36px rgba(59, 130, 246, 0.22),
+    0 0 0 1px rgba(229, 193, 104, 0.35);
+}
+
+.hero-enter {
+  animation: hero-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation: hero-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-enter-delay-2 {
+  animation: hero-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-enter-delay-3 {
+  animation: hero-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.hero-cta-gold {
+  background: linear-gradient(110deg, #dfb14b 0%, #f0cd75 45%, #dfb14b 90%);
+  background-size: 200% auto;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background-position 0.45s ease;
+}
+
+.hero-cta-gold:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -6px rgba(223, 177, 75, 0.48);
+}
+
+.hero-stat-item {
+  transition: transform 0.28s ease, background-color 0.28s ease;
+}
+
+.hero-stat-item:hover {
+  transform: translateY(-2px);
+  background-color: #f8fbff;
+}

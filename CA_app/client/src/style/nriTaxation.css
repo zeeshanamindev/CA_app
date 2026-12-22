@@ -1,0 +1,66 @@
+/* src/styles/nriTaxation.css */
+.nri-breadcrumb-bg {
+  background:
+    radial-gradient(ellipse 80% 90% at 88% 15%, rgba(27, 78, 150, 0.92) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 70% at 12% 85%, rgba(109, 40, 217, 0.22) 0%, transparent 55%),
+    linear-gradient(135deg, #081c3b 0%, #0e2c59 55%, #123870 100%);
+}
+
+.nri-glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nri-card-3d {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+}
+
+.nri-card-3d:hover {
+  transform: translateY(-5px);
+  border-color: rgba(223, 177, 75, 0.65);
+  box-shadow: 0 22px 44px -14px rgba(14, 44, 89, 0.15);
+}
+
+.nri-accent-bar {
+  background: linear-gradient(90deg, #dfb14b 0%, #e5c168 40%, #1b4e96 75%, #0e2c59 100%);
+}
+
+.nri-dark-section {
+  background:
+    radial-gradient(ellipse 75% 90% at 90% 10%, rgba(27, 78, 150, 0.78) 0%, transparent 60%),
+    linear-gradient(135deg, #081c3b 0%, #0e2c59 55%, #123870 100%);
+}
+
+.nri-dark-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.nri-dark-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(223, 177, 75, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nri-table-row {
+  transition: background-color 0.2s ease;
+}
+
+.nri-table-row:hover {
+  background-color: #f4f8ff;
+}
+
+.nri-timeline-card {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nri-timeline-card:hover {
+  border-color: rgba(27, 78, 150, 0.35);
+}
