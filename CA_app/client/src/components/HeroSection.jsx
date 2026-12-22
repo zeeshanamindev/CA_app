@@ -68,10 +68,10 @@ export default function HeroSection() {
                 answered in writing.
               </p>
 
-              <div className="hero-enter-delay-3 mt-8 flex flex-wrap items-center gap-4">
+              <div className="hero-enter-delay-3 mt-8 flex w-full flex-nowrap items-center gap-2 sm:w-auto sm:gap-4">
                 <a
                   href="/appointment"
-                  className="hero-cta-gold inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-[#0B2244] shadow-lg shadow-black/25"
+                  className="hero-cta-gold inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-3 text-[11px] font-semibold text-[#0B2244] shadow-lg shadow-black/25 sm:flex-none sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-sm"
                 >
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -83,7 +83,7 @@ export default function HeroSection() {
                 </a>
                 <a
                   href="#services"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.07] px-7 py-3.5 text-sm font-medium text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-[#E5C168]/50 hover:bg-white/[0.14]"
+                  className="group inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.07] px-2 py-3 text-[11px] font-medium text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-[#E5C168]/50 hover:bg-white/[0.14] sm:flex-none sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm"
                 >
                   Explore Services
                   <svg
