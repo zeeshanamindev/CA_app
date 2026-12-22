@@ -70,7 +70,7 @@ export default function HeroSection() {
 
               <div className="hero-enter-delay-3 mt-8 flex flex-wrap items-center gap-4">
                 <a
-                  href="#book"
+                  href="/appointment"
                   className="hero-cta-gold inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-[#0B2244] shadow-lg shadow-black/25"
                 >
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
