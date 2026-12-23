@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import caLogo from "../assets/images/ca_logo.webp";
+import "../style/navbar.css";
 
 const COMPANY = {
   name: "Vijay R Singh & Co.",
@@ -226,7 +227,7 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -258,10 +259,8 @@ export default function Navbar() {
     closeTimer.current = setTimeout(() => setOpenMenu(null), 150);
   };
 
-  const baseLink =
-    "relative rounded-full px-4 py-2 text-sm font-medium text-[#0E2C59]/80 transition-all duration-200 hover:bg-[#E8F0FE]/90 hover:text-[#0E2C59] hover:shadow-[0_2px_10px_rgba(27,78,150,0.08)]";
-  const activeLink =
-    "relative rounded-full px-4 py-2 text-sm font-semibold bg-gradient-to-r from-[#E4EEFF] to-[#EEF4FF] text-[#1B4E96] ring-1 ring-[#1B4E96]/15 shadow-[0_2px_12px_rgba(27,78,150,0.12)]";
+  const baseLink = "nav-link-base relative rounded-full px-4 py-2 text-sm font-medium";
+  const activeLink = "nav-link-active relative rounded-full px-4 py-2 text-sm font-semibold";
 
   const servicesActive = pathname.startsWith("/services") || pathname.startsWith("/service/");
   const resourcesActive = pathname.startsWith("/resources") || pathname.startsWith("/tools");
@@ -269,14 +268,16 @@ export default function Navbar() {
   return (
     <header
       ref={navRef}
-      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 backdrop-blur-xl ${
-        scrolled
-          ? "border-transparent bg-transparent shadow-none"
-          : "border-transparent bg-transparent shadow-none"
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        scrolled ? "nav-header-scrolled" : "nav-header-top"
       }`}
     >
-      {/* Subtle Top Gradient Accent Line */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#DFB14B]/70 to-transparent" />
+      {/* Subtle Top Gold Accent Line (fades in on scroll) */}
+      <div
+        className={`nav-top-accent pointer-events-none absolute inset-x-0 top-0 h-[2px] ${
+          scrolled ? "opacity-100" : "opacity-0"
+        }`}
+      />
 
       <div
         className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
@@ -300,9 +301,9 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* CENTER: Pill-style Glass Navigation */}
+        {/* CENTER: Glass Pill Navigation */}
         <nav
-          className="hidden items-center gap-1 rounded-full border border-slate-200/70 bg-white/65 p-1.5 shadow-inner shadow-slate-900/[0.03] backdrop-blur-md lg:flex"
+          className="nav-pill-bar hidden items-center gap-1 rounded-full p-1.5 lg:flex"
           aria-label="Main"
         >
           <Link to="/" className={pathname === "/" ? activeLink : baseLink}>
@@ -322,7 +323,7 @@ export default function Navbar() {
               type="button"
               aria-expanded={openMenu === "services"}
               onClick={() => setOpenMenu((prev) => (prev === "services" ? null : "services"))}
-              className={`flex items-center gap-1.5 ${
+              className={`flex cursor-pointer items-center gap-1.5 ${
                 servicesActive || openMenu === "services" ? activeLink : baseLink
               }`}
             >
@@ -331,14 +332,14 @@ export default function Navbar() {
             </button>
 
             {openMenu === "services" && (
-              <div className="absolute left-1/2 top-full mt-4 w-[700px] -translate-x-1/2 rounded-3xl border border-slate-200/80 bg-white/95 p-4 shadow-[0_25px_60px_rgba(14,44,89,0.16)] backdrop-blur-xl">
+              <div className="nav-dropdown-panel absolute left-1/2 top-full mt-4 w-[700px] -translate-x-1/2 rounded-3xl p-4">
                 <div className="grid grid-cols-2 gap-1.5">
                   {SERVICES.map((service) => (
                     <ServiceLink
                       key={service.slug}
                       service={service}
                       onNavigate={closeAll}
-                      className="group flex items-center gap-3.5 rounded-2xl px-3.5 py-2.5 transition-all duration-200 hover:bg-[#F3F7FF] hover:shadow-sm"
+                      className="group flex items-center gap-3.5 rounded-2xl px-3.5 py-2.5 transition-all duration-200 hover:bg-[#F3F7FF] hover:shadow-xs"
                     />
                   ))}
                 </div>
@@ -373,7 +374,7 @@ export default function Navbar() {
               type="button"
               aria-expanded={openMenu === "resources"}
               onClick={() => setOpenMenu((prev) => (prev === "resources" ? null : "resources"))}
-              className={`flex items-center gap-1.5 ${
+              className={`flex cursor-pointer items-center gap-1.5 ${
                 resourcesActive || openMenu === "resources" ? activeLink : baseLink
               }`}
             >
@@ -382,7 +383,7 @@ export default function Navbar() {
             </button>
 
             {openMenu === "resources" && (
-              <div className="absolute right-0 top-full mt-4 w-80 rounded-3xl border border-slate-200/80 bg-white/95 p-2.5 shadow-[0_25px_60px_rgba(14,44,89,0.16)] backdrop-blur-xl">
+              <div className="nav-dropdown-panel absolute right-0 top-full mt-4 w-80 rounded-3xl p-2.5">
                 {RESOURCES.map((item) => (
                   <Link
                     key={item.to}
@@ -413,7 +414,7 @@ export default function Navbar() {
         {/* RIGHT: CTA Button */}
         <Link
           to="/appointment"
-          className="group hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#DFB14B] via-[#E5BE61] to-[#D4A23A] px-6 py-2.5 text-sm font-semibold text-[#0B2244] shadow-[0_6px_20px_rgba(223,177,75,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(223,177,75,0.5)] lg:inline-flex"
+          className="nav-cta-gold group hidden items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-[#0B2244] lg:inline-flex"
         >
           Book Appointment
           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -425,7 +426,7 @@ export default function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="shrink-0 rounded-xl border border-slate-200/80 bg-white/80 p-2.5 text-[#0E2C59] shadow-sm backdrop-blur-md transition hover:bg-[#EBF2FF] lg:hidden"
+          className="shrink-0 cursor-pointer rounded-xl border border-slate-200/80 bg-white/80 p-2.5 text-[#0E2C59] shadow-sm backdrop-blur-md transition hover:bg-[#EBF2FF] lg:hidden"
         >
           {mobileOpen ? (
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -465,7 +466,7 @@ export default function Navbar() {
             type="button"
             aria-expanded={mobileSection === "services"}
             onClick={() => setMobileSection((prev) => (prev === "services" ? null : "services"))}
-            className="flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-[#0E2C59] transition hover:bg-slate-50"
+            className="flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-[#0E2C59] transition hover:bg-slate-50"
           >
             Services
             <ChevronDown className={mobileSection === "services" ? "rotate-180" : ""} />
@@ -504,7 +505,7 @@ export default function Navbar() {
             type="button"
             aria-expanded={mobileSection === "resources"}
             onClick={() => setMobileSection((prev) => (prev === "resources" ? null : "resources"))}
-            className="flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-[#0E2C59] transition hover:bg-slate-50"
+            className="flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-[#0E2C59] transition hover:bg-slate-50"
           >
             Resources
             <ChevronDown className={mobileSection === "resources" ? "rotate-180" : ""} />
@@ -537,7 +538,7 @@ export default function Navbar() {
           <Link
             to="/appointment"
             onClick={closeAll}
-            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#DFB14B] to-[#D4A23A] px-5 py-3 text-sm font-semibold text-[#0B2244] shadow-md"
+            className="nav-cta-gold mt-3 flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-[#0B2244]"
           >
             Book Appointment
             <ArrowRight />

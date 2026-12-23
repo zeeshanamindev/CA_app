@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import caImg from "../assets/images/cs_startup_image.jpg";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5002";
+const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
 
 async function readApiJson(response) {
   const body = await response.text();

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5002";
+const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
 const DEFAULT_KEY = import.meta.env.VITE_ADMIN_API_KEY || "";
 
 export default function AdminAppointments() {

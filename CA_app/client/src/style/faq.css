@@ -1,0 +1,65 @@
+/* src/styles/faq.css */
+.faq-section-bg {
+  background:
+    radial-gradient(ellipse 55% 45% at 6% 18%, rgba(223, 177, 75, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 45% at 94% 82%, rgba(27, 78, 150, 0.05) 0%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+}
+
+.faq-item {
+  position: relative;
+  transition: background-color 0.28s ease;
+}
+
+.faq-item::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #dfb14b 0%, #1b4e96 100%);
+  opacity: 0;
+  transform: scaleY(0.5);
+  transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* Smooth CSS grid-row accordion animation */
+.faq-answer-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.faq-item.is-open .faq-answer-wrapper {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
+}
+
+.faq-toggle-btn {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-toggle-btn {
+  transform: rotate(180deg);
+}
+
+.faq-eyebrow-line {
+  background: linear-gradient(90deg, #dfb14b 0%, #1b4e96 100%);
+}

@@ -1,0 +1,88 @@
+/* src/styles/insights.css */
+@keyframes ins-orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.ins-section-bg {
+  background:
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(27, 78, 150, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 88%, rgba(223, 177, 75, 0.1) 0%, transparent 58%),
+    linear-gradient(180deg, #e8eef6 0%, #f1f5fb 50%, #e8eef6 100%);
+}
+
+.ins-orb {
+  animation: ins-orb-drift 15s ease-in-out infinite;
+}
+
+.ins-card {
+  background: #ffffff;
+  border: 1px solid rgba(14, 44, 89, 0.11);
+  box-shadow:
+    0 12px 28px -10px rgba(14, 44, 89, 0.11),
+    0 2px 6px rgba(14, 44, 89, 0.04);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.ins-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(223, 177, 75, 0.78);
+  box-shadow:
+    0 26px 50px -14px rgba(14, 44, 89, 0.2),
+    0 0 24px rgba(223, 177, 75, 0.16);
+}
+
+/* Always-visible gold-to-navy top bar */
+.ins-top-bar {
+  background: linear-gradient(90deg, #dfb14b 0%, #e8c97a 52%, #1b4e96 100%);
+  opacity: 0.92;
+}
+
+.ins-card-banner {
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 90% at 85% 20%, rgba(27, 78, 150, 0.92) 0%, transparent 65%),
+    linear-gradient(135deg, #081c3b 0%, #0e2c59 55%, #123870 100%);
+}
+
+.ins-banner-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.ins-banner-icon {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(229, 193, 104, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.ins-card:hover .ins-banner-icon {
+  transform: scale(1.1) rotate(-3deg);
+  background: rgba(223, 177, 75, 0.2);
+  border-color: rgba(229, 193, 104, 0.75);
+}
+
+.ins-read-link {
+  transition: color 0.25s ease;
+}
+
+.ins-read-link svg {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ins-card:hover .ins-read-link svg {
+  transform: translateX(5px);
+}

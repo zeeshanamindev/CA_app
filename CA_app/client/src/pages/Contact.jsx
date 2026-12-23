@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import "../style/contact.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5002";
+const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
 
 const OFFICE_INFO = {
   firmName: "Vijay R Singh & Co., Chartered Accountants",

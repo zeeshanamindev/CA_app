@@ -1,0 +1,104 @@
+/* src/styles/process.css */
+@keyframes proc-orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-18px, 16px, 0) scale(1.06);
+  }
+}
+
+@keyframes proc-line-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.proc-section-bg {
+  background:
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(27, 78, 150, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 50% at 8% 88%, rgba(223, 177, 75, 0.08) 0%, transparent 58%),
+    linear-gradient(180deg, #ffffff 0%, #f7faff 55%, #ffffff 100%);
+}
+
+.proc-orb {
+  animation: proc-orb-drift 15s ease-in-out infinite;
+}
+
+.proc-connector-line {
+  background: linear-gradient(
+    90deg,
+    rgba(223, 177, 75, 0.25) 0%,
+    rgba(223, 177, 75, 0.95) 28%,
+    rgba(27, 78, 150, 0.7) 62%,
+    rgba(223, 177, 75, 0.35) 100%
+  );
+  background-size: 200% auto;
+  animation: proc-line-flow 7s linear infinite;
+}
+
+.proc-card-3d {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.8) 100%);
+  border: 1px solid rgba(14, 44, 89, 0.09);
+  box-shadow:
+    0 12px 32px -14px rgba(14, 44, 89, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.36s ease;
+}
+
+.proc-card-3d:hover {
+  transform: perspective(1000px) translateY(-8px) rotateX(1.5deg);
+  border-color: rgba(223, 177, 75, 0.75);
+  box-shadow:
+    0 26px 52px -16px rgba(14, 44, 89, 0.18),
+    0 0 28px rgba(223, 177, 75, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.proc-num-gradient {
+  background: linear-gradient(135deg, #b8861d 0%, #dfb14b 48%, #f2d580 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.proc-icon-wrap {
+  background: linear-gradient(135deg, #0e2c59 0%, #1b4e96 100%);
+  box-shadow: 0 10px 22px -8px rgba(14, 44, 89, 0.42);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.proc-card-3d:hover .proc-icon-wrap {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 14px 26px -8px rgba(27, 78, 150, 0.45);
+}
+
+.proc-node-dot {
+  box-shadow: 0 0 0 5px rgba(223, 177, 75, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.proc-card-3d:hover .proc-node-dot {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 7px rgba(223, 177, 75, 0.28);
+}
+
+.proc-top-accent {
+  background: linear-gradient(90deg, #dfb14b 0%, #e8c97a 50%, #1b4e96 100%);
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+
+.proc-card-3d:hover .proc-top-accent {
+  opacity: 1;
+}

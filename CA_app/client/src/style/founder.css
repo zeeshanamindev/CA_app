@@ -1,0 +1,89 @@
+/* src/styles/founder.css */
+@keyframes fnd-orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.fnd-section-bg {
+  background:
+    radial-gradient(ellipse 65% 55% at 10% 18%, rgba(27, 78, 150, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 92% 85%, rgba(223, 177, 75, 0.1) 0%, transparent 58%),
+    linear-gradient(180deg, #e8eef6 0%, #f1f5fb 50%, #e8eef6 100%);
+}
+
+.fnd-orb {
+  animation: fnd-orb-drift 15s ease-in-out infinite;
+}
+
+.fnd-portrait-card {
+  background: linear-gradient(160deg, #0e2c59 0%, #091d3d 100%);
+  box-shadow:
+    0 24px 50px -16px rgba(14, 44, 89, 0.36),
+    0 0 0 1px rgba(223, 177, 75, 0.28);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+}
+
+.fnd-portrait-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 32px 62px -16px rgba(14, 44, 89, 0.45),
+    0 0 28px rgba(223, 177, 75, 0.2);
+}
+
+.fnd-portrait-img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fnd-portrait-card:hover .fnd-portrait-img {
+  transform: scale(1.03);
+}
+
+.fnd-gold-line {
+  background: linear-gradient(90deg, #dfb14b 0%, #f0cd75 50%, #1b4e96 100%);
+}
+
+.fnd-desk-card {
+  background: #ffffff;
+  border: 1px solid rgba(14, 44, 89, 0.12);
+  box-shadow:
+    0 12px 28px -12px rgba(14, 44, 89, 0.12),
+    0 2px 6px rgba(14, 44, 89, 0.04);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
+}
+
+.fnd-desk-card:hover {
+  transform: translateX(6px);
+  border-color: rgba(223, 177, 75, 0.78);
+  box-shadow:
+    0 20px 40px -14px rgba(14, 44, 89, 0.18),
+    0 0 20px rgba(223, 177, 75, 0.15);
+}
+
+/* Always-visible gold left accent bar */
+.fnd-desk-accent {
+  background: linear-gradient(180deg, #dfb14b 0%, #1b4e96 100%);
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.fnd-desk-card:hover .fnd-desk-accent {
+  opacity: 1;
+}
+
+.fnd-icon-wrap {
+  background: linear-gradient(135deg, #0e2c59 0%, #1b4e96 100%);
+  box-shadow: 0 8px 18px -6px rgba(14, 44, 89, 0.38);
+  transition: transform 0.32s ease;
+}
+
+.fnd-desk-card:hover .fnd-icon-wrap {
+  transform: scale(1.08) rotate(-3deg);
+}

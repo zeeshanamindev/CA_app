@@ -10,12 +10,15 @@ dotenv.config();
 
 const app = express();
 
-// 1. Live frontend + local frontend dono allow karein
+// Allow the local Vite app and the deployed frontend. CLIENT_ORIGIN can also
+// contain a comma-separated list for preview or custom domains.
 const allowedOrigins = [
   "http://localhost:5173",
   "https://ca-app-rouge.vercel.app",
-  process.env.CLIENT_ORIGIN,
-].filter(Boolean);
+  ...(process.env.CLIENT_ORIGIN || "").split(","),
+]
+  .map((origin) => origin.trim().replace(/\/$/, ""))
+  .filter(Boolean);
 
 app.use(
   cors({
@@ -50,9 +53,10 @@ app.get("/api/health", (req, res) => {
 app.use("/api/inquiries", inquiryRoutes);
 app.use("/api/appointments", appointmentRoutes);
 
-// 2. Local ke liye app.listen, Vercel ke liye export default app
+// Vercel invokes the exported Express app as a function. Other hosts (and
+// local development) need the server to listen on PORT.
 const PORT = process.env.PORT || 5002;
-if (process.env.NODE_ENV !== "production") {
+if (!process.env.VERCEL) {
   connectDB()
     .then(() => {
       app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

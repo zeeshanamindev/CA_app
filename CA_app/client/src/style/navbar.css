@@ -1,0 +1,102 @@
+/* src/style/navbar.css */
+@keyframes nav-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Transparent before scroll */
+.nav-header-top {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Frosted glass blur after scroll */
+.nav-header-scrolled {
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(14, 44, 89, 0.08);
+  box-shadow: 0 12px 32px -12px rgba(14, 44, 89, 0.14);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* Top gold accent line */
+.nav-top-accent {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(223, 177, 75, 0.75) 35%,
+    rgba(27, 78, 150, 0.5) 65%,
+    transparent 100%
+  );
+  transition: opacity 0.35s ease;
+}
+
+/* Center glass pill bar */
+.nav-pill-bar {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(14, 44, 89, 0.09);
+  box-shadow:
+    0 6px 20px -10px rgba(14, 44, 89, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-header-scrolled .nav-pill-bar {
+  background: rgba(248, 250, 252, 0.78);
+  border-color: rgba(14, 44, 89, 0.08);
+}
+
+/* Smooth link transitions */
+.nav-link-base {
+  color: rgba(14, 44, 89, 0.82);
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-base:hover {
+  background: rgba(232, 240, 254, 0.92);
+  color: #0e2c59;
+  box-shadow: 0 2px 10px rgba(27, 78, 150, 0.08);
+}
+
+.nav-link-active {
+  background: linear-gradient(135deg, #e4eeff 0%, #eef4ff 100%);
+  color: #1b4e96;
+  box-shadow:
+    0 2px 12px rgba(27, 78, 150, 0.12),
+    inset 0 0 0 1px rgba(27, 78, 150, 0.14);
+}
+
+/* Animated dropdown panels */
+.nav-dropdown-panel {
+  animation: nav-dropdown-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(14, 44, 89, 0.1);
+  box-shadow: 0 28px 64px -16px rgba(14, 44, 89, 0.22);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Gold CTA button with shimmer sweep */
+.nav-cta-gold {
+  background: linear-gradient(110deg, #dfb14b 0%, #f2d27d 45%, #d4a23a 90%);
+  background-size: 200% auto;
+  box-shadow: 0 8px 22px -6px rgba(223, 177, 75, 0.48);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background-position 0.45s ease;
+}
+
+.nav-cta-gold:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(223, 177, 75, 0.6);
+}

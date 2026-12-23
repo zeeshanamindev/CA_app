@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../../style/research.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5002";
+const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
 
 function ArrowRight({ className = "h-4 w-4" }) {
   return (
