@@ -152,7 +152,7 @@ export default function ServicesSection() {
 
         <div className="mt-12 text-center">
           <a
-            href="#all-services"
+            href="services/startup-tax"
             className="srv-cta-outline group inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-[#0E2C59]"
           >
             View all services

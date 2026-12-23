@@ -240,7 +240,7 @@ export default function ContactUs() {
     setSubmitting(true);
     try {
       if (!API_URL) {
-        throw new Error("API URL configure nahi hai. Vercel mein VITE_API_URL set karke site redeploy karein.");
+        throw new Error("API URL is not configured. Set VITE_API_URL in Vercel and redeploy the site.");
       }
       const response = await fetch(`${API_URL}/api/inquiries`, {
         method: "POST",

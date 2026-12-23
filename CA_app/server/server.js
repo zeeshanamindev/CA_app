@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import { connectDB } from "./config/db.js";
 import inquiryRoutes from "./routes/inquiryRoutes.js";
 import appointmentRoutes from "./routes/appointmentRoutes.js";
+import chatbotRoutes from "./routes/chatbotRoutes.js";
 
 dotenv.config();
 
@@ -23,12 +24,14 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: allowedOrigins,
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "x-admin-key"],
     credentials: true,
   })
 );
 
 app.use(express.json());
+app.use("/api/chat", chatbotRoutes);
 
 // Har request par DB connected hai ya nahi check karein (Vercel serverless ke liye)
 app.use(async (req, res, next) => {

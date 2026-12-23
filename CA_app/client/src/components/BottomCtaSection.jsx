@@ -12,13 +12,13 @@ export default function BottomCtaSection() {
         </h2>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a
-            href="#book"
+            href="/appointment"
             className="rounded-full bg-[#DFB14B] px-7 py-3.5 text-sm font-semibold text-[#0B2244] shadow-lg transition hover:bg-[#ECC262]"
           >
             Book Appointment
           </a>
           <a
-            href="#contact"
+            href="/contact"
             className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
           >
             Contact Us

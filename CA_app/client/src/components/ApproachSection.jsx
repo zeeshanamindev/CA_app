@@ -111,7 +111,7 @@ export default function ApproachSection() {
 
             <div className="mt-9">
               <a
-                href="#about"
+                href="/about"
                 className="app-cta-btn group inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-white"
               >
                 About the firm

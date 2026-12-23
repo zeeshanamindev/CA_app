@@ -180,7 +180,7 @@ export default function Appointment() {
         if (active) {
           setBookedSlots([]);
           setError(err instanceof TypeError
-            ? `Appointment server se connect nahi ho raha (${API_URL}). Backend start karke dobara try karein.`
+            ? `Unable to connect to the appointment server (${API_URL}). Please start the backend and try again.`
             : err.message);
         }
       })
