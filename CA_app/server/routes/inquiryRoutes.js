@@ -28,6 +28,7 @@ router.post("/", async (req, res) => {
 
     res.status(201).json({ id: inquiry._id, message: "Inquiry submitted" });
   } catch (err) {
+    console.error("Failed to save inquiry:", err.message);
     res.status(500).json({ message: "Failed to save inquiry" });
   }
 });

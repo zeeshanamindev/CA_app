@@ -19,8 +19,7 @@ async function readApiJson(response) {
     data = body ? JSON.parse(body) : {};
   } catch {
     throw new Error(
-      `Appointment API ne JSON return nahi kiya (HTTP ${response.status}). Backend route ya API URL check karein.`
-    );
+`Appointment API did not return JSON (HTTP ${response.status}). Please check the backend route or API URL.`    );
   }
   if (!response.ok) throw new Error(data.message || `Request failed (HTTP ${response.status})`);
   return data;

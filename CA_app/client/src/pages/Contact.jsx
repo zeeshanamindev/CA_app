@@ -4,6 +4,24 @@ import "../style/contact.css";
 
 const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
 
+async function readInquiryResponse(response) {
+  const body = await response.text();
+  let result = {};
+  if (body) {
+    try {
+      result = JSON.parse(body);
+    } catch {
+      throw new Error(
+        `Inquiry API ne JSON response nahi diya (HTTP ${response.status}). VITE_API_URL aur /api/inquiries route check karein.`
+      );
+    }
+  }
+  if (!response.ok) {
+    throw new Error(result.message || result.error || `Inquiry submit nahi hui (HTTP ${response.status}).`);
+  }
+  return result;
+}
+
 const OFFICE_INFO = {
   firmName: "Vijay R Singh & Co., Chartered Accountants",
   addressLine1: "Office 404, 4th Floor, Vertex Vikas,",
@@ -221,6 +239,9 @@ export default function ContactUs() {
     setFormError("");
     setSubmitting(true);
     try {
+      if (!API_URL) {
+        throw new Error("API URL configure nahi hai. Vercel mein VITE_API_URL set karke site redeploy karein.");
+      }
       const response = await fetch(`${API_URL}/api/inquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -232,13 +253,12 @@ export default function ContactUs() {
           message: formData.message.trim(),
         }),
       });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(result.message || "Could not submit your inquiry. Please try again.");
-      }
+      await readInquiryResponse(response);
       setSubmitted(true);
     } catch (error) {
-      setFormError(error.message || "Could not reach the server. Please try again.");
+      setFormError(error instanceof TypeError
+        ? `Inquiry server se connect nahi ho raha (${API_URL || "VITE_API_URL missing"}). Backend URL aur CORS settings check karein.`
+        : error.message || "Could not submit your inquiry. Please try again.");
     } finally {
       setSubmitting(false);
     }
