@@ -400,7 +400,7 @@ const AboutPage = () => {
                 </p>
               </div>
               <a
-                href="#book"
+                href="/appointment"
                 className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#DFB14B] px-7 py-3.5 text-sm font-semibold text-[#0B2244] shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#ECC262]"
               >
                 Book a 15-minute call

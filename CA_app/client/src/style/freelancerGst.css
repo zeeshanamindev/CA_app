@@ -1,0 +1,82 @@
+/* Hero Deep Navy Radial Background */
+.fgst-hero-bg {
+  background: radial-gradient(circle at 78% 28%, #153e7a 0%, #0b2449 50%, #06162d 100%);
+}
+
+/* Subtle Architectural Grid Overlay */
+.fgst-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Dark Glassmorphic Section */
+.fgst-dark-section {
+  background: radial-gradient(circle at 50% 0%, #16407e 0%, #0b2449 52%, #071933 100%);
+}
+
+/* Bottom Dark CTA Banner */
+.fgst-dark-banner {
+  background: radial-gradient(circle at 85% 20%, #1a4b91 0%, #0b2449 55%, #06162d 100%);
+}
+
+/* Soft Warm Alternating Section */
+.fgst-soft-section {
+  background: radial-gradient(circle at 90% 10%, rgba(223, 177, 75, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(27, 78, 150, 0.06) 0%, transparent 45%),
+    #f8fafc;
+}
+
+/* Section Label Pill */
+.fgst-section-pill {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  background-color: #e8eef7;
+  color: #1b4e96;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Glass Pill */
+.fgst-glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(232, 201, 122, 0.32);
+  backdrop-filter: blur(8px);
+}
+
+/* Glassmorphic Deliverable Cards */
+.fgst-glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.fgst-glass-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(223, 177, 75, 0.45);
+  transform: translateY(-4px);
+}
+
+/* Light Card Hover Lift */
+.fgst-card-3d {
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.fgst-card-3d:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 38px rgba(8, 27, 54, 0.09);
+  border-color: rgba(223, 177, 75, 0.5);
+}
+
+/* Table Row Hover */
+.fgst-table-row {
+  transition: background-color 0.2s ease;
+}
+
+.fgst-table-row:hover {
+  background-color: #f0f5fc;
+}

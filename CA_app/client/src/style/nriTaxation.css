@@ -1,66 +1,92 @@
-/* src/styles/nriTaxation.css */
+/* Compact Breadcrumb Deep Navy Radial Background */
 .nri-breadcrumb-bg {
-  background:
-    radial-gradient(ellipse 80% 90% at 88% 15%, rgba(27, 78, 150, 0.92) 0%, transparent 60%),
-    radial-gradient(ellipse 55% 70% at 12% 85%, rgba(109, 40, 217, 0.22) 0%, transparent 55%),
-    linear-gradient(135deg, #081c3b 0%, #0e2c59 55%, #123870 100%);
+  background: radial-gradient(circle at 80% 25%, #153e7a 0%, #0b2449 52%, #06162d 100%);
 }
 
+/* Subtle Architectural Grid Overlay */
+.nri-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Gold-to-Navy Accent Bar */
+.nri-accent-bar {
+  background: linear-gradient(90deg, #081b36 0%, #1b4e96 50%, #dfb14b 100%);
+}
+
+/* Dark Glassmorphic Section */
+.nri-dark-section {
+  background: radial-gradient(circle at 50% 0%, #16407e 0%, #0b2449 52%, #071933 100%);
+}
+
+/* Bottom Dark CTA Banner */
+.nri-dark-banner {
+  background: radial-gradient(circle at 85% 20%, #1a4b91 0%, #0b2449 55%, #06162d 100%);
+}
+
+/* Soft Warm Cream/Slate Alternating Section */
+.nri-soft-section {
+  background: radial-gradient(circle at 90% 10%, rgba(223, 177, 75, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(27, 78, 150, 0.06) 0%, transparent 45%),
+    #f8fafc;
+}
+
+/* Section Label Pill */
+.nri-section-pill {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  background-color: #e8eef7;
+  color: #1b4e96;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Glass Pill */
 .nri-glass-pill {
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 201, 122, 0.32);
+  backdrop-filter: blur(8px);
 }
 
+/* Glassmorphic Cards in Dark Section */
+.nri-glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.nri-glass-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(223, 177, 75, 0.45);
+  transform: translateY(-4px);
+}
+
+/* Light Card Hover Lift */
 .nri-card-3d {
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.32s ease;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
 .nri-card-3d:hover {
-  transform: translateY(-5px);
-  border-color: rgba(223, 177, 75, 0.65);
-  box-shadow: 0 22px 44px -14px rgba(14, 44, 89, 0.15);
-}
-
-.nri-accent-bar {
-  background: linear-gradient(90deg, #dfb14b 0%, #e5c168 40%, #1b4e96 75%, #0e2c59 100%);
-}
-
-.nri-dark-section {
-  background:
-    radial-gradient(ellipse 75% 90% at 90% 10%, rgba(27, 78, 150, 0.78) 0%, transparent 60%),
-    linear-gradient(135deg, #081c3b 0%, #0e2c59 55%, #123870 100%);
-}
-
-.nri-dark-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.nri-dark-card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 16px 38px rgba(8, 27, 54, 0.09);
   border-color: rgba(223, 177, 75, 0.5);
-  background: rgba(255, 255, 255, 0.08);
 }
 
+/* Table Row Hover */
 .nri-table-row {
   transition: background-color 0.2s ease;
 }
 
 .nri-table-row:hover {
-  background-color: #f4f8ff;
+  background-color: #f0f5fc;
 }
 
+/* Timeline Card Smooth Transition */
 .nri-timeline-card {
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.nri-timeline-card:hover {
-  border-color: rgba(27, 78, 150, 0.35);
 }

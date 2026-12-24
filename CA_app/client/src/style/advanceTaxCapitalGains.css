@@ -1,0 +1,15 @@
+/* Subtle Flat Header Surface */
+.atg-header-bg {
+  background: radial-gradient(circle at 92% 10%, rgba(223, 177, 75, 0.08) 0%, transparent 45%),
+    #ffffff;
+}
+
+/* Flat Cards — No Box Shadow */
+.atg-flat-card {
+  box-shadow: none;
+}
+
+/* Dark Navy CTA Box */
+.atg-dark-box {
+  background: radial-gradient(circle at 85% 20%, #16407e 0%, #0b2449 55%, #06162d 100%);
+}

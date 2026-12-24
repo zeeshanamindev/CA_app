@@ -14,6 +14,14 @@ const PILL_TAGS = [
   "Lower TDS Cert",
 ];
 
+// Compact stats bar (matches landing page)
+const HERO_STATS = [
+  { value: "FY 2026–27", label: "Updated Tax Rules" },
+  { value: "90+ Treaties", label: "DTAA Relief Covered" },
+  { value: "USD 1M / FY", label: "15CA/15CB Remittance" },
+  { value: "100% Online", label: "Global CA Support" },
+];
+
 // Inline SVG helpers
 function CheckCircleIcon({ className = "h-5 w-5 text-[#15803d]" }) {
   return (
@@ -49,7 +57,7 @@ function MessageIcon({ className = "h-4 w-4" }) {
   );
 }
 
-// Section 4: "Is this for you?" cards
+// Section 3: "Is this for you?" cards
 const FOR_YOU_ITEMS = [
   {
     title: "NRIs Selling Property in India",
@@ -122,7 +130,7 @@ const FOR_YOU_ITEMS = [
   },
 ];
 
-// Section 5: Three statuses comparison table
+// Section 4: Three statuses comparison table
 const RESIDENCY_ROWS = [
   {
     status: "NRI (Non-Resident)",
@@ -147,7 +155,7 @@ const RESIDENCY_ROWS = [
   },
 ];
 
-// Section 6: Interactive Vertical Timeline
+// Section 5: Interactive Vertical Timeline
 const WORK_STEPS = [
   {
     step: 1,
@@ -224,7 +232,7 @@ const WORK_STEPS = [
   },
 ];
 
-// Section 7: Dark Navy 6 things
+// Section 6: Dark Navy 6 things
 const SIX_THINGS = [
   {
     num: "01",
@@ -258,7 +266,7 @@ const SIX_THINGS = [
   },
 ];
 
-// Section 8: "What you get" checklist
+// Section 7: "What you get" checklist
 const DELIVERABLES = [
   "Filed ITR Acknowledgement (ITR-V)",
   "Detailed Tax Computation Sheet",
@@ -270,7 +278,7 @@ const DELIVERABLES = [
   "Annual NRI Compliance Calendar",
 ];
 
-// Section 9: "Papers to keep ready" table
+// Section 8: "Papers to keep ready" table
 const DOCUMENTS_TABLE = [
   {
     category: "Identity & Residency",
@@ -294,7 +302,7 @@ const DOCUMENTS_TABLE = [
   },
 ];
 
-// Section 11: "Who it's for" 2x2 grid
+// Section 9: "Who it's for" 2x2 grid
 const WHO_ITS_FOR = [
   {
     title: "Individual NRIs & OCIs",
@@ -314,7 +322,7 @@ const WHO_ITS_FOR = [
   },
 ];
 
-// Section 12: FAQ Accordion (8 questions)
+// Section 10: FAQ Accordion (8 questions)
 const FAQ_ITEMS = [
   {
     q: "When is an NRI required to file ITR in India?",
@@ -350,7 +358,7 @@ const FAQ_ITEMS = [
   },
 ];
 
-// Section 13: Related reads 3x2 grid
+// Section 11: Related reads 3x2 grid
 const RELATED_READS = [
   { title: "Property Sale TDS for NRIs", desc: "Step-by-step guide to Form 13 & avoiding excess deduction" },
   { title: "Form 15CA & 15CB Guide", desc: "Documentation required for smooth NRO repatriation" },
@@ -367,176 +375,172 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] font-sans text-[#0E2442] antialiased">
-      {/* 1. BREADCRUMB + HERO HEADER */}
+      {/* 1. COMPACT BREADCRUMB HEADER (Replaces Tall Banner) */}
       <section className="nri-breadcrumb-bg relative overflow-hidden text-white">
-        <div className="relative z-10 mx-auto max-w-6xl px-6 pt-12 pb-20 sm:pt-14 sm:pb-24 lg:px-8">
+        <div className="nri-hero-grid pointer-events-none absolute inset-0" />
+        <div className="relative z-10 mx-auto max-w-6xl px-6 pt-10 pb-16 sm:pt-12 sm:pb-20 lg:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-[#CBD5E1] sm:text-sm"
+            className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-[#CBD5E1]"
           >
             <Link to="/" className="transition hover:text-[#E8C97A]">
               Home
             </Link>
-            <svg className="h-3.5 w-3.5 text-[#E8C97A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
+            <span className="text-[#DFB14B]">/</span>
             <Link to="/services" className="transition hover:text-[#E8C97A]">
               Services
             </Link>
-            <svg className="h-3.5 w-3.5 text-[#E8C97A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
+            <span className="text-[#DFB14B]">/</span>
             <span className="text-[#E8C97A]">NRI Taxation &amp; Filing</span>
           </nav>
 
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-3xl">
-              <h1 className="font-serif text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
-                NRI taxation and income-tax filing in Mumbai.{" "}
-                <span className="mt-1 block italic font-normal text-[#E8C97A]">
+              <h1 className="font-serif text-3xl font-medium leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[2.85rem]">
+                NRI taxation and filing in Mumbai.{" "}
+                <span className="italic font-normal text-[#E8C97A]">
                   Handled wherever you live.
                 </span>
               </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-[17px]">
-                Senior Chartered Accountant advisory for NRIs, OCIs, and returning Indians—covering
-                DTAA tax relief, property sale TDS, capital gains, ITR-2/ITR-3 filing, and compliant
-                NRO to NRE repatriation via Form 15CA/15CB.
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+                DTAA tax relief, property sale TDS, capital gains, ITR-2/ITR-3 filing, and
+                compliant NRO to NRE repatriation via Form 15CA/15CB.
               </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => navigate("/appointment")}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#15803d] px-6 py-3 text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-600"
-                >
-                  <MessageIcon />
-                  WhatsApp / Quick Query
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate("/appointment")}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#DFB14B] px-6 py-3 text-sm font-semibold text-[#0B2244] shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#ECC262]"
-                >
-                  Book Consultation
-                  <ArrowRight />
-                </button>
-              </div>
             </div>
 
-            <div className="nri-glass-pill inline-flex shrink-0 flex-col gap-2 rounded-2xl px-4 py-3 text-xs text-white">
-              <span className="inline-flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                100% Online Process
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#DFB14B]" />
-                DTAA &amp; TDS Specialists
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-sky-400" />
-                Updated for FY 2026–27
-              </span>
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => navigate("/appointment")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#DFB14B] px-6 py-3 text-sm font-semibold text-[#081B36] shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#ECC262]"
+              >
+                Book Consultation
+                <ArrowRight />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("/appointment")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-[#E8C97A] hover:bg-white/15"
+              >
+                <MessageIcon />
+                Quick Query
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. PARTNER STRIP & QUICK ANSWER (Overlapping Card) */}
-      <section className="relative z-20 mx-auto -mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_18px_45px_rgba(14,44,89,0.08)]">
-          <div className="nri-accent-bar h-1.5 w-full" />
-          <div className="p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
-              <div className="flex items-center gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0E2C59] text-sm font-bold tracking-wider text-[#E8C97A]">
-                  VS
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-[#0E2C59]">CA Vijay R Singh &amp; Co.</p>
-                  <p className="text-xs text-slate-500">
-                    Chartered Accountants • Mumbai &amp; Pan-India
-                  </p>
-                </div>
-              </div>
-              <span className="rounded-full bg-[#E8EEF7] px-3.5 py-1 text-xs font-semibold text-[#1B4E96]">
-                Updated for FY 2026–27
-              </span>
-            </div>
-
-            <div className="mt-5 rounded-2xl border border-[#DFB14B]/35 border-l-4 border-l-[#DFB14B] bg-[#FDFBF5] p-5">
-              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#B88B2B]">
-                Quick Answer
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                Non-Resident Indians (NRIs) are taxed in India solely on income earned or accrued in
-                India. Returns are filed online using{" "}
-                <strong className="font-semibold text-[#0E2C59]">Form ITR-2 or ITR-3</strong>, with
-                provisions to claim{" "}
-                <strong className="font-semibold text-[#0E2C59]">DTAA relief</strong> (supported by
-                TRC &amp; Form 10F), recover excess{" "}
-                <strong className="font-semibold text-[#0E2C59]">TDS refunds</strong> on rent or
-                property sales, and repatriate funds abroad smoothly using{" "}
-                <strong className="font-semibold text-[#0E2C59]">Form 15CA / 15CB</strong>.
+      {/* 2. OVERLAPPING STATS BAR (Matches Landing Page) */}
+      <section className="relative z-20 mx-auto -mt-10 max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 divide-x divide-y divide-slate-200/80 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_20px_50px_rgba(8,27,54,0.1)] md:grid-cols-4 md:divide-y-0">
+          {HERO_STATS.map((stat, idx) => (
+            <div key={idx} className="px-5 py-4 text-center sm:py-5">
+              <p className="font-serif text-lg font-medium text-[#081B36] sm:text-xl">
+                {stat.value}
               </p>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              {PILL_TAGS.map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => navigate("/appointment")}
-                  className="cursor-pointer rounded-full border border-slate-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#0E2C59] transition hover:border-[#DFB14B] hover:bg-[#FDFBF5]"
-                >
-                  {tag}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. "IS THIS FOR YOU?" — 6-CARD GRID */}
-      <section className="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
-        <div className="mb-10 max-w-2xl">
-          <span className="inline-block rounded-full bg-[#E8EEF7] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1B4E96]">
-            WHO WE ADVISE
-          </span>
-          <h2 className="mt-3 font-serif text-3xl text-[#0E2C59] sm:text-4xl">
-            Is this for you?
-          </h2>
-          <p className="mt-2 text-sm text-slate-600 sm:text-base">
-            Dedicated cross-border tax solutions tailored for common NRI situations in India.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {FOR_YOU_ITEMS.map((item) => (
-            <div
-              key={item.title}
-              className="nri-card-3d group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm"
-            >
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8EEF7] text-[#1B4E96] transition-colors group-hover:bg-[#0E2C59] group-hover:text-[#E8C97A]">
-                {item.icon}
-              </div>
-              <h3 className="text-base font-bold text-[#0E2C59]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
+              <p className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                {stat.label}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 4. "THREE STATUSES, THREE TAX POSITIONS" TABLE */}
+      {/* 3. QUICK ANSWER CARD */}
+      <section className="nri-soft-section pt-12 pb-16">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+            <div className="nri-accent-bar h-1.5 w-full" />
+            <div className="p-6 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#081B36] text-sm font-bold tracking-wider text-[#E8C97A]">
+                    VS
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[#081B36]">CA Vijay R Singh &amp; Co.</p>
+                    <p className="text-xs text-slate-500">
+                      Chartered Accountants • Mumbai &amp; Pan-India
+                    </p>
+                  </div>
+                </div>
+                <span className="nri-section-pill">Updated for FY 2026–27</span>
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-[#DFB14B]/40 border-l-4 border-l-[#DFB14B] bg-[#FDFBF5] p-5">
+                <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B88B2B]">
+                  Quick Answer
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                  Non-Resident Indians (NRIs) are taxed in India solely on income earned or accrued in
+                  India. Returns are filed online using{" "}
+                  <strong className="font-semibold text-[#081B36]">Form ITR-2 or ITR-3</strong>, with
+                  provisions to claim{" "}
+                  <strong className="font-semibold text-[#081B36]">DTAA relief</strong> (supported by
+                  TRC &amp; Form 10F), recover excess{" "}
+                  <strong className="font-semibold text-[#081B36]">TDS refunds</strong> on rent or
+                  property sales, and repatriate funds abroad smoothly using{" "}
+                  <strong className="font-semibold text-[#081B36]">Form 15CA / 15CB</strong>.
+                </p>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                {PILL_TAGS.map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => navigate("/appointment")}
+                    className="cursor-pointer rounded-full border border-slate-200 bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#081B36] transition hover:border-[#DFB14B] hover:bg-[#FDFBF5]"
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. "IS THIS FOR YOU?" — 6-CARD GRID */}
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <div className="mb-8 max-w-2xl">
-            <span className="inline-block rounded-full bg-[#E8EEF7] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1B4E96]">
-              RESIDENCY MATRIX
-            </span>
-            <h2 className="mt-3 font-serif text-3xl text-[#0E2C59] sm:text-4xl">
-              Three statuses, three tax positions
+          <div className="mb-12 text-center">
+            <span className="nri-section-pill">WHO WE ADVISE</span>
+            <h2 className="mt-3 font-serif text-3xl font-medium text-[#081B36] sm:text-4xl">
+              Is this <span className="italic font-normal text-[#B88B2B]">for you?</span>
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mx-auto mt-2.5 max-w-2xl text-sm text-slate-600">
+              Dedicated cross-border tax solutions tailored for common NRI situations in India.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {FOR_YOU_ITEMS.map((item) => (
+              <div
+                key={item.title}
+                className="nri-card-3d rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm"
+              >
+                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#081B36] text-[#DFB14B] shadow-md">
+                  {item.icon}
+                </div>
+                <h3 className="text-base font-bold text-[#081B36]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. "THREE STATUSES, THREE TAX POSITIONS" TABLE */}
+      <section className="nri-soft-section py-16 lg:py-20">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <span className="nri-section-pill">RESIDENCY MATRIX</span>
+            <h2 className="mt-3 font-serif text-3xl font-medium text-[#081B36] sm:text-4xl">
+              Three statuses,{" "}
+              <span className="italic font-normal text-[#B88B2B]">three tax positions</span>
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600">
               Your physical stay in India during a financial year determines what income gets taxed.
             </p>
           </div>
@@ -545,7 +549,7 @@ export default function App() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] border-collapse text-left">
                 <thead>
-                  <tr className="bg-[#0E2C59] text-white">
+                  <tr className="bg-[#081B36] text-white">
                     <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider">Status</th>
                     <th className="px-6 py-4 text-xs font-bold uppercase tracking-wider">
                       Indian Income
@@ -564,7 +568,7 @@ export default function App() {
                       key={row.status}
                       className={`nri-table-row ${idx % 2 === 0 ? "bg-white" : "bg-[#F8FAFC]"}`}
                     >
-                      <td className="px-6 py-4 text-sm font-bold text-[#0E2C59]">{row.status}</td>
+                      <td className="px-6 py-4 text-sm font-bold text-[#081B36]">{row.status}</td>
                       <td className="px-6 py-4 text-sm font-medium text-slate-700">
                         {row.indianIncome}
                       </td>
@@ -592,13 +596,13 @@ export default function App() {
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-4 text-xs leading-relaxed text-slate-600 sm:grid-cols-2 sm:text-sm">
-            <p className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
-              <strong className="text-[#0E2C59]">182-Day Rule:</strong> You are generally a
+            <p className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
+              <strong className="text-[#081B36]">182-Day Rule:</strong> You are generally a
               Resident in India if you stay for 182 days or more in a financial year, or 60 days in
               the current year plus 365 days in the preceding 4 financial years.
             </p>
-            <p className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4">
-              <strong className="text-[#0E2C59]">120-Day Rule (High-Income NRIs):</strong> For
+            <p className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
+              <strong className="text-[#081B36]">120-Day Rule (High-Income NRIs):</strong> For
               Indian citizens/PIOs visiting India with Indian-sourced income exceeding ₹15 lakh, the
               60-day threshold is modified to 120 days (qualifying as RNOR if met).
             </p>
@@ -606,155 +610,163 @@ export default function App() {
         </div>
       </section>
 
-      {/* 5. "HOW WE WORK, STEP BY STEP" — INTERACTIVE VERTICAL TIMELINE */}
-      <section className="mx-auto max-w-4xl px-6 py-16 lg:px-8 lg:py-20">
-        <div className="mb-10">
-          <span className="inline-block rounded-full bg-[#E8EEF7] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1B4E96]">
-            PROCESS
-          </span>
-          <h2 className="mt-3 font-serif text-3xl text-[#0E2C59] sm:text-4xl">
-            How we work, step by step
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            Click any step below to view the detailed workflow and deliverables.
-          </p>
-        </div>
+      {/* 6. "HOW WE WORK, STEP BY STEP" — INTERACTIVE VERTICAL TIMELINE */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+          <div className="mb-10 text-center">
+            <span className="nri-section-pill">PROCESS</span>
+            <h2 className="mt-3 font-serif text-3xl font-medium text-[#081B36] sm:text-4xl">
+              How we work,{" "}
+              <span className="italic font-normal text-[#B88B2B]">step by step</span>
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Click any step below to view the detailed workflow and deliverables.
+            </p>
+          </div>
 
-        <div className="relative space-y-4">
-          <div
-            className="absolute top-6 bottom-6 left-5 w-0.5 bg-gradient-to-b from-[#DFB14B] via-slate-300 to-slate-200"
-            aria-hidden="true"
-          />
+          <div className="relative space-y-4">
+            <div
+              className="absolute top-6 bottom-6 left-5 w-0.5 bg-gradient-to-b from-[#DFB14B] via-slate-300 to-slate-200"
+              aria-hidden="true"
+            />
 
-          {WORK_STEPS.map((item) => {
-            const isExpanded = expandedStep === item.step;
-            return (
-              <div key={item.step} className="relative flex items-start gap-4 sm:gap-5">
-                <button
-                  type="button"
-                  onClick={() => setExpandedStep(isExpanded ? 0 : item.step)}
-                  className={`relative z-10 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 text-sm font-bold transition-all ${
-                    isExpanded
-                      ? "border-[#DFB14B] bg-[#0E2C59] text-[#E8C97A] shadow-md"
-                      : "border-slate-300 bg-white text-slate-600 hover:border-[#DFB14B]"
-                  }`}
-                >
-                  {item.step}
-                </button>
-
-                <div
-                  className={`nri-timeline-card flex-1 overflow-hidden rounded-2xl border bg-white ${
-                    isExpanded
-                      ? "border-[#DFB14B]/70 shadow-md"
-                      : "border-slate-200/80 shadow-xs"
-                  }`}
-                >
+            {WORK_STEPS.map((item) => {
+              const isExpanded = expandedStep === item.step;
+              return (
+                <div key={item.step} className="relative flex items-start gap-4 sm:gap-5">
                   <button
                     type="button"
                     onClick={() => setExpandedStep(isExpanded ? 0 : item.step)}
-                    aria-expanded={isExpanded}
-                    className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-4 text-left"
+                    className={`relative z-10 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 text-sm font-bold transition-all ${
+                      isExpanded
+                        ? "border-[#DFB14B] bg-[#081B36] text-[#E8C97A] shadow-md"
+                        : "border-slate-300 bg-white text-slate-600 hover:border-[#DFB14B]"
+                    }`}
                   >
-                    <span className="text-sm font-bold text-[#0E2C59] sm:text-base">
-                      {item.title}
-                    </span>
-                    <div className="flex shrink-0 items-center gap-2.5">
-                      <span className="rounded-full bg-[#FDFBF5] px-3 py-0.5 text-[11px] font-semibold text-[#B88B2B] ring-1 ring-[#DFB14B]/40">
-                        {item.timeline}
-                      </span>
-                      <ChevronDown
-                        className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
-                          isExpanded ? "rotate-180 text-[#DFB14B]" : ""
-                        }`}
-                      />
-                    </div>
+                    {item.step}
                   </button>
 
-                  {isExpanded && (
-                    <div className="border-t border-slate-100 px-5 pb-5 pt-3.5">
-                      <p className="text-sm leading-relaxed text-slate-600">{item.description}</p>
-                      <ul className="mt-3 space-y-1.5">
-                        {item.bullets.map((b) => (
-                          <li key={b} className="flex items-start gap-2 text-xs text-slate-700 sm:text-sm">
-                            <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {item.tags.map((t) => (
-                          <span
-                            key={t}
-                            className="rounded-full bg-[#E8EEF7] px-3 py-1 text-[11px] font-semibold text-[#1B4E96]"
-                          >
-                            {t}
-                          </span>
-                        ))}
+                  <div
+                    className={`nri-timeline-card flex-1 overflow-hidden rounded-2xl border bg-white ${
+                      isExpanded
+                        ? "border-[#DFB14B]/70 shadow-md"
+                        : "border-slate-200/80 shadow-xs"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setExpandedStep(isExpanded ? 0 : item.step)}
+                      aria-expanded={isExpanded}
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-4 text-left"
+                    >
+                      <span className="text-sm font-bold text-[#081B36] sm:text-base">
+                        {item.title}
+                      </span>
+                      <div className="flex shrink-0 items-center gap-2.5">
+                        <span className="rounded-full bg-[#FDFBF5] px-3 py-0.5 text-[11px] font-semibold text-[#B88B2B] ring-1 ring-[#DFB14B]/40">
+                          {item.timeline}
+                        </span>
+                        <ChevronDown
+                          className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
+                            isExpanded ? "rotate-180 text-[#DFB14B]" : ""
+                          }`}
+                        />
                       </div>
-                      {item.note && (
-                        <div className="mt-4 rounded-xl border border-[#DFB14B]/30 bg-[#FDFBF5] p-3.5 text-xs leading-relaxed text-slate-700">
-                          <strong className="text-[#0E2C59]">Why this matters:</strong> {item.note}
+                    </button>
+
+                    {isExpanded && (
+                      <div className="border-t border-slate-100 px-5 pb-5 pt-3.5">
+                        <p className="text-sm leading-relaxed text-slate-600">{item.description}</p>
+                        <ul className="mt-3 space-y-1.5">
+                          {item.bullets.map((b) => (
+                            <li key={b} className="flex items-start gap-2 text-xs text-slate-700 sm:text-sm">
+                              <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {item.tags.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-full bg-[#E8EEF7] px-3 py-1 text-[11px] font-semibold text-[#1B4E96]"
+                            >
+                              {t}
+                            </span>
+                          ))}
                         </div>
-                      )}
-                    </div>
-                  )}
+                        {item.note && (
+                          <div className="mt-4 rounded-xl border border-[#DFB14B]/30 bg-[#FDFBF5] p-3.5 text-xs leading-relaxed text-slate-700">
+                            <strong className="text-[#081B36]">Why this matters:</strong> {item.note}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* 6. DARK NAVY FULL-WIDTH SECTION */}
-      <section className="nri-dark-section py-16 text-white lg:py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <div className="mb-10 max-w-2xl">
-            <h2 className="font-serif text-3xl text-white sm:text-4xl">
-              Six things you get with a <span className="italic text-[#E8C97A]">CA firm</span>
+      {/* 7. DARK NAVY GLASSMORPHIC SECTION (Matches "Six commitments" on Landing Page) */}
+      <section className="nri-dark-section relative overflow-hidden py-16 text-white lg:py-20">
+        <div className="nri-hero-grid pointer-events-none absolute inset-0 opacity-60" />
+        <div className="relative z-10 mx-auto max-w-6xl px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <span className="nri-glass-pill inline-block rounded-full px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E8C97A]">
+              WHY A CA FIRM
+            </span>
+            <h2 className="mt-3 font-serif text-3xl font-medium text-white sm:text-4xl">
+              Six things you get with{" "}
+              <span className="italic font-normal text-[#E8C97A]">our desk</span>
             </h2>
-            <p className="mt-2 text-sm text-[#CBD5E1]">
+            <p className="mx-auto mt-2.5 max-w-2xl text-sm text-[#CBD5E1]">
               Beyond basic portal filing—structured cross-border judgment and accountability.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {SIX_THINGS.map((item) => (
-              <div key={item.num} className="nri-dark-card flex items-start gap-4 rounded-2xl p-6">
-                <span className="font-serif text-2xl font-bold text-[#E8C97A]">{item.num}</span>
-                <div>
-                  <h3 className="text-base font-bold text-white">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5E1]">{item.desc}</p>
+              <div key={item.num} className="nri-glass-card rounded-2xl p-6 transition duration-300">
+                <span className="font-serif text-2xl font-medium text-[#E8C97A]">{item.num}</span>
+                <h3 className="mt-3 text-base font-bold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. "WHAT YOU GET" CHECKLIST */}
+      <section className="nri-soft-section py-16">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <h2 className="mb-6 font-serif text-3xl font-medium text-[#081B36]">
+            What <span className="italic font-normal text-[#B88B2B]">you get</span>
+          </h2>
+
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-10">
+              {DELIVERABLES.map((item) => (
+                <div
+                  key={item}
+                  className="flex items-start gap-3 rounded-xl border border-slate-100 bg-[#F8FAFC] p-3.5"
+                >
+                  <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#15803d]" />
+                  <span className="text-sm font-medium text-slate-700 sm:text-[15px]">{item}</span>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 7. "WHAT YOU GET" CHECKLIST */}
-      <section className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-        <h2 className="mb-6 font-serif text-3xl text-[#0E2C59]">What you get</h2>
-
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-10">
-            {DELIVERABLES.map((item) => (
-              <div
-                key={item}
-                className="flex items-start gap-3 rounded-xl border border-slate-100 bg-[#F8FAFC] p-3.5"
-              >
-                <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#15803d]" />
-                <span className="text-sm font-medium text-slate-700 sm:text-[15px]">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. "PAPERS TO KEEP READY" TABLE */}
+      {/* 9. "PAPERS TO KEEP READY" TABLE */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <div className="mb-8 max-w-2xl">
-            <h2 className="font-serif text-3xl text-[#0E2C59]">Papers to keep ready</h2>
+            <h2 className="font-serif text-3xl font-medium text-[#081B36]">Papers to keep ready</h2>
             <p className="mt-2 text-sm text-slate-600">
               Digital scans or PDFs are sufficient to get started.
             </p>
@@ -764,7 +776,7 @@ export default function App() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[600px] border-collapse text-left">
                 <thead>
-                  <tr className="bg-[#0E2C59] text-white">
+                  <tr className="bg-[#081B36] text-white">
                     <th className="w-1/3 px-6 py-4 text-xs font-bold uppercase tracking-wider">
                       Category
                     </th>
@@ -779,7 +791,7 @@ export default function App() {
                       key={row.category}
                       className={`nri-table-row ${idx % 2 === 0 ? "bg-white" : "bg-[#F8FAFC]"}`}
                     >
-                      <td className="px-6 py-4 text-sm font-bold text-[#0E2C59]">{row.category}</td>
+                      <td className="px-6 py-4 text-sm font-bold text-[#081B36]">{row.category}</td>
                       <td className="px-6 py-4 text-sm leading-relaxed text-slate-600">
                         {row.docs}
                       </td>
@@ -792,120 +804,167 @@ export default function App() {
         </div>
       </section>
 
-      {/* 9. "QUOTED PER ENGAGEMENT" CENTERED DARK CARD */}
-      <section className="mx-auto max-w-4xl px-6 py-14 lg:px-8">
-        <div className="nri-dark-section rounded-3xl px-6 py-12 text-center text-white shadow-xl sm:px-12">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#DFB14B] bg-[#DFB14B]/15">
-            <svg className="h-6 w-6 text-[#DFB14B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="8" r="6" />
-              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-            </svg>
-          </div>
-          <h2 className="font-serif text-2xl font-medium text-[#E8C97A] sm:text-3xl">
-            Quoted per engagement
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
-            Every NRI tax filing has a unique mix of income sources, treaty claims, and asset sales.
-            After a quick scope review, we share a transparent fixed-fee proposal with no surprise
-            billing.
-          </p>
-          <button
-            type="button"
-            onClick={() => navigate("/appointment")}
-            className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#DFB14B] px-8 py-3.5 text-sm font-semibold text-[#0B2244] shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#ECC262]"
-          >
-            Request Custom Quote
-            <ArrowRight />
-          </button>
-        </div>
-      </section>
-
       {/* 10. "WHO IT'S FOR" — 2x2 GRID */}
-      <section className="mx-auto max-w-6xl px-6 py-10 lg:px-8">
-        <h2 className="mb-8 font-serif text-3xl text-[#0E2C59]">Who it&apos;s for</h2>
+      <section className="nri-soft-section py-16">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <h2 className="mb-8 font-serif text-3xl font-medium text-[#081B36]">Who it&apos;s for</h2>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {WHO_ITS_FOR.map((item) => (
-            <div
-              key={item.title}
-              className="nri-card-3d rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm"
-            >
-              <h3 className="text-base font-bold text-[#0E2C59]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-            </div>
-          ))}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {WHO_ITS_FOR.map((item) => (
+              <div
+                key={item.title}
+                className="nri-card-3d rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-base font-bold text-[#081B36]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 11. "STRAIGHT ANSWERS" — FAQ ACCORDION */}
+      {/* 11. SPLIT FAQ SECTION (Matches Landing Page) */}
       <section className="bg-white py-16 lg:py-20">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <h2 className="mb-8 font-serif text-3xl text-[#0E2C59]">Straight answers</h2>
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <span className="nri-section-pill">FAQ</span>
+              <h2 className="mt-3 font-serif text-3xl font-medium text-[#081B36] sm:text-4xl">
+                Straight <span className="italic font-normal text-[#B88B2B]">answers</span>
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                Clear guidance on ITR filing, DTAA tax credits, property TDS, and repatriation rules
+                for NRIs.
+              </p>
 
-          <div className="space-y-3">
-            {FAQ_ITEMS.map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F8FAFC] transition hover:border-[#1B4E96]/30"
+              <div className="mt-6 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5">
+                <p className="text-sm font-bold text-[#081B36]">Have a specific case?</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  Book a consultation across your time zone with our Mumbai CA desk.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => navigate("/appointment")}
+                  className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#1B4E96] transition hover:text-[#DFB14B]"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-                    aria-expanded={isOpen}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left"
+                  Schedule a Call
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-3 lg:col-span-8">
+              {FAQ_ITEMS.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className={`overflow-hidden rounded-2xl border bg-white transition ${
+                      isOpen
+                        ? "border-[#DFB14B]/50 shadow-md"
+                        : "border-slate-200/80 hover:border-[#1B4E96]/30"
+                    }`}
                   >
-                    <span className="text-sm font-bold text-[#0E2C59] sm:text-[15px]">{faq.q}</span>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-[#DFB14B]" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="border-t border-slate-200/70 bg-white px-6 pb-5 pt-3 text-sm leading-relaxed text-slate-600">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left"
+                    >
+                      <span className="text-sm font-bold text-[#081B36] sm:text-[15px]">{faq.q}</span>
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold transition ${
+                          isOpen
+                            ? "bg-[#081B36] text-[#E8C97A]"
+                            : "bg-[#F1F5F9] text-slate-600"
+                        }`}
+                      >
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="border-t border-slate-100 px-6 pb-5 pt-3 text-sm leading-relaxed text-slate-600">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
       {/* 12. "RELATED READS" — 3x2 GRID */}
-      <section className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-        <h2 className="mb-8 font-serif text-3xl text-[#0E2C59]">Related reads</h2>
+      <section className="nri-soft-section py-16">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <h2 className="mb-8 font-serif text-3xl font-medium text-[#081B36]">Related reads</h2>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {RELATED_READS.map((read) => (
-            <button
-              key={read.title}
-              type="button"
-              onClick={() => navigate("/appointment")}
-              className="nri-card-3d group flex cursor-pointer items-start justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 text-left shadow-xs"
-            >
-              <div>
-                <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#B88B2B]">
-                  Guide
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {RELATED_READS.map((read) => (
+              <button
+                key={read.title}
+                type="button"
+                onClick={() => navigate("/appointment")}
+                className="nri-card-3d group flex cursor-pointer items-start justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-5 text-left shadow-xs"
+              >
+                <div>
+                  <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#B88B2B]">
+                    Guide
+                  </div>
+                  <h3 className="text-sm font-bold text-[#081B36] group-hover:text-[#1B4E96]">
+                    {read.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-500">{read.desc}</p>
                 </div>
-                <h3 className="text-sm font-bold text-[#0E2C59] group-hover:text-[#1B4E96]">
-                  {read.title}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">{read.desc}</p>
-              </div>
-              <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#DFB14B]" />
-            </button>
-          ))}
+                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#DFB14B]" />
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 13. REFERENCES & DISCLAIMER */}
-      <section className="mx-auto max-w-6xl px-6 pb-10 lg:px-8">
+      {/* 13. BOTTOM DARK CTA BANNER (Matches Landing Page) */}
+      <section className="mx-auto max-w-5xl px-6 py-12 lg:px-8">
+        <div className="nri-dark-banner relative overflow-hidden rounded-3xl px-6 py-12 text-center text-white shadow-2xl sm:px-12 sm:py-14">
+          <div className="nri-hero-grid pointer-events-none absolute inset-0 opacity-40" />
+          <div className="relative z-10">
+            <h2 className="mx-auto max-w-2xl font-serif text-2xl font-medium leading-snug sm:text-3xl lg:text-[2.1rem]">
+              Quoted per engagement.{" "}
+              <span className="italic font-normal text-[#E8C97A]">
+                Clear fee proposal after a quick scope review.
+              </span>
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-[#CBD5E1]">
+              Every NRI tax filing has a unique mix of income sources, treaty claims, and asset
+              sales—no surprise billing.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => navigate("/appointment")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#DFB14B] px-8 py-3.5 text-sm font-semibold text-[#081B36] shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#ECC262]"
+              >
+                Request Custom Quote
+                <ArrowRight />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("/appointment")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#E8C97A] hover:bg-white/10"
+              >
+                <MessageIcon />
+                Talk to a CA
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 14. REFERENCES & DISCLAIMER */}
+      <section className="mx-auto max-w-6xl px-6 pb-16 lg:px-8">
         <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
-          <h2 className="mb-4 font-serif text-xl font-medium text-[#0E2C59]">References</h2>
+          <h2 className="mb-4 font-serif text-xl font-medium text-[#081B36]">References</h2>
 
           <div className="grid grid-cols-1 gap-3 text-xs font-medium text-slate-700 sm:grid-cols-2 sm:text-sm">
             <div className="flex items-center gap-2">
@@ -927,29 +986,12 @@ export default function App() {
           </div>
 
           <p className="mt-5 border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-500">
-            <strong className="text-[#0E2C59]">Disclaimer:</strong> Content on this page is for
+            <strong className="text-[#081B36]">Disclaimer:</strong> Content on this page is for
             general informational purposes only and does not constitute formal legal or tax advice.
             NRI taxation outcomes depend on individual residency facts, treaty provisions, and
             prevailing amendments under the Income-tax Act, 1961. Please consult a qualified
             Chartered Accountant before acting.
           </p>
-        </div>
-      </section>
-
-      {/* 14. BOTTOM CTA STRIP */}
-      <section className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-7 sm:flex-row sm:items-center lg:px-8">
-          <p className="text-sm font-bold text-[#0E2C59] sm:text-base">
-            Ready to sort out your Indian tax filings from abroad?
-          </p>
-          <button
-            type="button"
-            onClick={() => navigate("/appointment")}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#15803d] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-600"
-          >
-            <MessageIcon />
-            Talk to a CA
-          </button>
         </div>
       </section>
     </div>

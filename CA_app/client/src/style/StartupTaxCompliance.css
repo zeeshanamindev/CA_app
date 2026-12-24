@@ -1,73 +1,116 @@
-/* src/styles/incorporation.css */
-.inc-breadcrumb-bg {
-  background:
-    radial-gradient(ellipse 80% 90% at 88% 15%, rgba(27, 78, 150, 0.92) 0%, transparent 60%),
-    radial-gradient(ellipse 55% 70% at 12% 85%, rgba(109, 40, 217, 0.22) 0%, transparent 55%),
-    linear-gradient(135deg, #081c3b 0%, #0e2c59 55%, #123870 100%);
+/* Hero Deep Navy Radial Background (Matches Landing Page) */
+.inc-hero-bg {
+  background: radial-gradient(circle at 75% 30%, #153e7a 0%, #0b2449 48%, #06162d 100%);
 }
 
+/* Subtle Architectural Grid Overlay */
+.inc-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Dark Section Background (Matches Commitments Section) */
+.inc-dark-section {
+  background: radial-gradient(circle at 50% 0%, #16407e 0%, #0b2449 52%, #071933 100%);
+}
+
+/* Bottom Dark CTA Banner */
+.inc-dark-banner {
+  background: radial-gradient(circle at 85% 20%, #1a4b91 0%, #0b2449 55%, #06162d 100%);
+}
+
+/* Soft Warm Cream/Slate Alternating Section */
+.inc-soft-section {
+  background: radial-gradient(circle at 90% 10%, rgba(223, 177, 75, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(27, 78, 150, 0.07) 0%, transparent 45%),
+    #f8fafc;
+}
+
+/* Section Label Pill */
+.inc-section-pill {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  background-color: #e8eef7;
+  color: #1b4e96;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Glass Pill in Hero & Dark Sections */
 .inc-glass-pill {
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 201, 122, 0.32);
+  backdrop-filter: blur(8px);
 }
 
+/* Glassmorphic Deliverable Cards */
+.inc-glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.inc-glass-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(223, 177, 75, 0.45);
+  transform: translateY(-4px);
+}
+
+/* Light Card Hover Lift */
 .inc-card-3d {
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.32s ease;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
 .inc-card-3d:hover {
-  transform: translateY(-6px);
-  border-color: rgba(223, 177, 75, 0.65);
-  box-shadow: 0 22px 44px -14px rgba(14, 44, 89, 0.15);
-}
-
-.inc-tier-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.inc-tier-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 40px -15px rgba(14, 44, 89, 0.16);
+  box-shadow: 0 18px 40px rgba(8, 27, 54, 0.09);
+  border-color: rgba(223, 177, 75, 0.5);
 }
 
-.inc-image-frame {
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.45s ease;
+/* Hero Image Frame */
+.inc-image-frame img {
+  transition: transform 0.45s ease;
 }
 
-.inc-image-frame:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 28px 55px -16px rgba(14, 44, 89, 0.25);
+.inc-image-frame:hover img {
+  transform: scale(1.03);
 }
 
-.inc-accent-bar {
-  background: linear-gradient(90deg, #dfb14b 0%, #e5c168 40%, #1b4e96 75%, #0e2c59 100%);
+/* Subtle Floating Animation on Hero Badges */
+@keyframes incFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
-.inc-dark-banner {
-  background:
-    radial-gradient(ellipse 75% 100% at 85% 20%, rgba(27, 78, 150, 0.9) 0%, transparent 65%),
-    linear-gradient(135deg, #081c3b 0%, #0e2c59 55%, #123870 100%);
+.inc-floating-badge {
+  animation: incFloat 4s ease-in-out infinite;
 }
 
-.inc-input {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.inc-input:focus {
-  border-color: #1b4e96;
-  box-shadow: 0 0 0 4px rgba(27, 78, 150, 0.12);
-  outline: none;
-}
-
+/* Lifecycle Table Row Hover */
 .inc-table-row {
   transition: background-color 0.2s ease;
 }
 
 .inc-table-row:hover {
-  background-color: #f4f8ff;
+  background-color: #f0f5fc;
+}
+
+/* Modal Input Focus Ring */
+.inc-input {
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inc-input:focus {
+  border-color: #1b4e96;
+  box-shadow: 0 0 0 3px rgba(27, 78, 150, 0.14);
 }

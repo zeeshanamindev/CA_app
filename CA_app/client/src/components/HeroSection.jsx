@@ -1,7 +1,9 @@
 import "../style/hero.css";
+import bannerImg from "../assets/images/ca_banner_img.jpg";
+
 
 const HERO_IMAGE =
-  "https://singh-client-connect.lovable.app/__l5e/assets-v1/fbaeb316-ac73-4c29-83a6-d01f478471e2/hero-finance-3d.jpg";
+  bannerImg;
 
 const STATS = [
   { value: "450+", label: "ACTIVE CLIENTS TODAY" },

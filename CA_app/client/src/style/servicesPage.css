@@ -1,0 +1,46 @@
+/* Soft Slate-Blue Tabs Band */
+.svc-tabs-band {
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f8 100%);
+}
+
+/* Warm Cream + Subtle Blue-Gold Radial Background for Cards Section */
+.svc-cards-bg {
+  background: radial-gradient(circle at 90% 10%, rgba(223, 177, 75, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 8% 85%, rgba(27, 78, 150, 0.06) 0%, transparent 48%),
+    #f3f6fa;
+}
+.breadcrum_sec {
+  background-color: #163870;
+  color: #fff;
+}
+/* Search Input Focus */
+.svc-search-light {
+  outline: none;
+}
+
+.svc-search-light:focus {
+  border-color: #1b4e96;
+  box-shadow: 0 0 0 3px rgba(27, 78, 150, 0.14);
+}
+
+/* Modern Service Card */
+.svc-card-modern {
+  box-shadow: 0 4px 16px rgba(8, 27, 54, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.svc-card-modern:hover {
+  transform: translateY(-4px);
+  border-color: rgba(223, 177, 75, 0.65);
+  box-shadow: 0 18px 36px rgba(8, 27, 54, 0.09);
+}
+
+/* Top Gold-to-Navy Bar on Hover */
+.svc-card-accent {
+  background: linear-gradient(90deg, #081b36 0%, #1b4e96 55%, #dfb14b 100%);
+}
+
+/* Bottom CTA Dark Box */
+.svc-cta-box {
+  background: radial-gradient(circle at 85% 20%, #184587 0%, #0b2449 55%, #06162d 100%);
+}
