@@ -143,27 +143,27 @@ const SERVICES_DATA = [
           {
             title: "NRI Property Sale & Repatriation",
             desc: "TDS, lower-deduction certificates, money lawfully home.",
-            path: "/services/nri-property-tds",
+            path: "/service/nri-property-sale-repatriation",
           },
           {
             title: "Returning NRI & RNOR Planning",
             desc: "Time the move; the window is worth real money.",
-            path: "/services/form-15ca-15cb",
+            path: "/service/returning-nri-rnor-planning",
           },
         ],
       },
       {
         heading: "CROSS-BORDER & FEMA",
         items: [
-        //   {
-        //     title: "International Tax & Transfer Pricing",
-        //     desc: "Cross-border structures, treaty positions, Form 3CEB.",
-        //     path: "/services/rnor-planning",
-        //   },
+          {
+            title: "International Tax & Transfer Pricing",
+            desc: "Cross-border structures, treaty positions, Form 3CEB.",
+            path: "/service/international-tax-and-transfer-pricing",
+          },
           {
             title: "India Entry & Foreign Subsidiary Setup",
             desc: "100% subsidiaries, structured before day one.",
-            path: "/services/rnor-planning",
+            path: "/services/india-entry-foreign-subsidiary-setup",
           },
           {
             title: "FEMA & Repatriation",

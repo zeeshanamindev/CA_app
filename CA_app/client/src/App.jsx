@@ -24,7 +24,15 @@ import GstRegistrationReturns from "./pages/services/GstRegistrationReturns";
 import GstAnnualReturn from "./pages/services/GstAnnualReturn";
 import FreelancerGstCompliance from "./pages/services/FreelancerGstCompliance";
 import GstNoticesAppeals from "./pages/services/GstNoticesAppeals";
+import NriPropertySale from "./pages/services/NriPropertySale";
+import ReturningNriRnor from "./pages/services/ReturningNriRnor";
+import InternationalTaxTransferPricing from "./pages/services/InternationalTaxTransferPricing";
+// import IndiaEntrySubsidiary from "/service./pages/services/IndiaEntrySubsidiary";
+// import IndiaEntrySubsidiary from "./pages/services/IndiaEntrySubsidiary";
 
+// Tools 
+import GstCalculator from "./pages/GstCalculator";
+import ContactGst from "./pages/ContactGst";
 
 function PageShell({ title }) {
   return (
@@ -53,6 +61,7 @@ function AppContent() {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/services/startup-tax" element={<Startup />} />
         <Route path="/services/nri-income-tax" element={<NriTaxCompliance />} />
+        <Route path="/services/service/international-tax-and-transfer-pricing" element={<InternationalTaxTransferPricing />} />
         <Route path="/resources/research" element={<Research />} />
         <Route path="/research" element={<Research />} />
         <Route path="/appointment" element={<Appointment />} />
@@ -67,6 +76,9 @@ function AppContent() {
         <Route path="/tools/tool-one" element={<PageShell title="Tool One" />} />
         <Route path="/tools/tool-two" element={<PageShell title="Tool Two" />} />
         <Route path="/tools/tool-three" element={<PageShell title="Tool Three" />} />
+        <Route path="/tools/gst-calculator" element={<PageShell title="GST Calculator" />} />
+        <Route path="/tools/hsn-finder" element={<PageShell title="HSN Finder" />} />
+        <Route path="/tools/checklist" element={<PageShell title="Checklist" />} />
         <Route path="/notices/:type" element={<PageShell title="Notice Desk" />} />
         <Route path="*" element={<Home />} />
 
@@ -78,14 +90,21 @@ function AppContent() {
         <Route path="/service/income-tax-scrutiny-assessment" element={<IncomeTaxScrutinyAssessment />}/>
         <Route path="/service/gst-registration-and-returns" element={<GstRegistrationReturns />}/>
         <Route path="/service/gst-annual-return-and-reconciliation" element={<GstAnnualReturn />} />
-        <Route
-  path="/service/freelancer-gst-compliance"
-  element={<FreelancerGstCompliance />}
-/>
-<Route
-  path="/service/gst-notices-and-appeals"
-  element={<GstNoticesAppeals />}
-/>
+        <Route  path="/service/freelancer-gst-compliance" element={<FreelancerGstCompliance />}/>
+        <Route  path="/service/gst-notices-and-appeals"  element={<GstNoticesAppeals />}/>
+        <Route  path="/service/nri-property-sale-repatriation"  element={<NriPropertySale />}/>
+        <Route path="/service/returning-nri-rnor-planning" element={<ReturningNriRnor />}/>
+        <Route path="/service/international-tax-and-transfer-pricing" element={<InternationalTaxTransferPricing />}/>
+       {/* <Route
+  path="/india-entry-foreign-subsidiary-setup"
+  element={<IndiaEntrySubsidiary />}
+/> */}
+
+
+{/* ===== Tools ====== */}
+<Route path="/gst-calculator" element={<GstCalculator />} />
+  <Route path="/contactgst" element={<ContactGst />} />
+
 
       </Routes>
 

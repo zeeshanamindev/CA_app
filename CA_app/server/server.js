@@ -6,7 +6,7 @@ import { connectDB } from "./config/db.js";
 import inquiryRoutes from "./routes/inquiryRoutes.js";
 import appointmentRoutes from "./routes/appointmentRoutes.js";
 import chatbotRoutes from "./routes/chatbotRoutes.js";
-
+import contactGstRoutes from "./routes/contactGstRoutes.js";
 dotenv.config();
 
 const app = express();
@@ -69,5 +69,6 @@ if (!process.env.VERCEL) {
       process.exit(1);
     });
 }
+app.use("/api/contact-gst", contactGstRoutes);
 
 export default app;

@@ -1,0 +1,73 @@
+/* Modern Deep Navy Split Hero */
+.rn-modern-hero {
+  background: radial-gradient(circle at 82% 20%, #174487 0%, #0b2449 52%, #06162d 100%);
+}
+
+/* Soft Gold Glow Orb */
+.rn-glow-orb {
+  background: radial-gradient(circle, rgba(223, 177, 75, 0.22) 0%, transparent 70%);
+  filter: blur(40px);
+}
+
+/* Subtle Architectural Grid Overlay */
+.rn-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Hero Glass Panel */
+.rn-glass-panel {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Dark Navy Bento Section */
+.rn-dark-section {
+  background: radial-gradient(circle at 50% 0%, #16407e 0%, #0b2449 55%, #071933 100%);
+}
+
+/* Bento Cards */
+.rn-bento-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(10px);
+}
+
+.rn-bento-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(223, 177, 75, 0.45);
+  transform: translateY(-4px);
+}
+
+/* Light Card Hover Lift */
+.rn-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.rn-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(223, 177, 75, 0.55);
+  box-shadow: 0 16px 36px rgba(8, 27, 54, 0.08);
+}
+
+/* Section Label Pill */
+.rn-pill {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  background-color: #e8eef7;
+  color: #1b4e96;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Bottom CTA Banner */
+.rn-cta-banner {
+  background: radial-gradient(circle at 85% 20%, #1a4b91 0%, #0b2449 55%, #06162d 100%);
+}

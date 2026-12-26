@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import AdminInquiries from "./AdminInquiries";
 import AdminAppointments from "./AdminAppointments";
+import AdminContactGst from "./AdminContactGst";
 
 export default function AdminDashboard() {
-  const [activeTab, setActiveTab] = useState("inquiries"); // "inquiries" | "appointments"
+  const [activeTab, setActiveTab] = useState("inquiries"); // "inquiries" | "appointments" | "gst"
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const navItems = [
@@ -27,6 +28,20 @@ export default function AdminDashboard() {
           <line x1="16" y1="2" x2="16" y2="6" />
           <line x1="8" y1="2" x2="8" y2="6" />
           <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+      ),
+    },
+    {
+      id: "gst",
+      label: "GST Leads",
+      desc: "Calculator & filing queries",
+      icon: (
+        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2" />
+          <line x1="8" y1="6" x2="16" y2="6" />
+          <line x1="8" y1="10" x2="16" y2="10" />
+          <line x1="8" y1="14" x2="12" y2="14" />
+          <line x1="8" y1="18" x2="12" y2="18" />
         </svg>
       ),
     },
@@ -116,7 +131,9 @@ export default function AdminDashboard() {
 
         <main className="flex-1 p-5 sm:p-8">
           <div className="mx-auto max-w-6xl">
-            {activeTab === "inquiries" ? <AdminInquiries /> : <AdminAppointments />}
+            {activeTab === "inquiries" && <AdminInquiries />}
+            {activeTab === "appointments" && <AdminAppointments />}
+            {activeTab === "gst" && <AdminContactGst />}
           </div>
         </main>
       </div>

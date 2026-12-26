@@ -8,91 +8,34 @@ const COMPANY = {
   logoUrl: caLogo,
 };
 
-const SERVICES = [
-  {
-    label: "Startup Tax & Compliance",
-    slug: "startup-tax",
-    page: "/services/startup-tax",
-    icon: (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-        <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-      </svg>
-    ),
-  },
-  {
-    label: "Incorporation & Setup",
-    slug: "incorporation",
-    page: "/services/nri-income-tax",
-    icon: (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
-        <path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" />
-      </svg>
-    ),
-  },
-  {
-    label: "Direct Tax & NRI Tax",
-    slug: "direct-tax",
-    icon: (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
-      </svg>
-    ),
-  },
-  {
-    label: "GST & Indirect Tax",
-    slug: "gst",
-    icon: (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="4" y="2" width="16" height="20" rx="2" />
-        <line x1="8" y1="6" x2="16" y2="6" />
-        <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M16 14v4M12 18h.01M8 18h.01" />
-      </svg>
-    ),
-  },
-  {
-    label: "Audit & Assurance",
-    slug: "audit",
-    icon: (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 11l3 3L22 4" />
-        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-      </svg>
-    ),
-  },
-  {
-    label: "Virtual CFO",
-    slug: "virtual-cfo",
-    icon: (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 3v18h18" />
-        <path d="m19 9-5 5-4-4-3 3" />
-      </svg>
-    ),
-  },
-  {
-    label: "FEMA & Cross-Border",
-    slug: "fema",
-    icon: (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-      </svg>
-    ),
-  },
-  {
-    label: "Payroll & Labour Laws",
-    slug: "payroll",
-    icon: (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    ),
-  },
+const SERVICE_COLUMNS = [
+  [
+    { label: "Startup Tax & Compliance", slug: "startup-tax", page: "/services/startup-tax" },
+    { label: "Company Incorporation", slug: "company-incorporation", page: "/services" },
+    { label: "Virtual CFO", slug: "virtual-cfo", page: "/services" },
+    { label: "Business restructuring and M&A", slug: "restructuring-ma", page: "/services" },
+    { label: "India Entry - Foreign Subsidiary", slug: "india-entry", page: "/services" },
+    { label: "FEMA Compliance", slug: "fema-compliance", page: "/services" },
+    { label: "International Tax & Transfer Pricing", slug: "international-tax-transfer-pricing", page: "/services" },
+  ],
+  [
+    { label: "NRI income-tax", slug: "nri-income-tax", page: "/services/nri-income-tax" },
+    { label: "NRI PROPERTY SALE & REPATRIATION", slug: "nri-property-sale-repatriation", page: "/services" },
+    { label: "Audit & Assurance", slug: "audit-assurance", page: "/services" },
+    { label: "GST Registration & Returns", slug: "gst-registration-returns", page: "/service/gst-registration-and-returns" },
+    { label: "INCOME-TAX NOTICES & APPEALS", slug: "income-tax-notices-appeals", page: "/service/income-tax-notices-and-appeals" },
+    { label: "Trust & NGO · 12AB & 80G", slug: "trust-ngo-12ab-80g", page: "/services" },
+    { label: "Housing Society", slug: "housing-society", page: "/services" },
+  ],
 ];
+
+function ServiceIcon() {
+  return (
+    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 20h16M6 20V8l6-4 6 4v12M9 12h.01M15 12h.01M9 16h.01M15 16h.01" />
+    </svg>
+  );
+}
 
 const RESOURCES = [
   {
@@ -165,6 +108,12 @@ const RESOURCES = [
       </svg>
     ),
   },
+];
+
+const TOOLS = [
+  { label: "GST Calculator", to: "/tools/gst-calculator" },
+  { label: "HSN Finder", to: "/tools/hsn-finder" },
+  { label: "Checklist", to: "/tools/checklist" },
 ];
 
 function ChevronDown({ className = "" }) {
@@ -332,18 +281,22 @@ export default function Navbar() {
             </button>
 
             {openMenu === "services" && (
-              <div className="nav-dropdown-panel absolute left-1/2 top-full mt-4 w-[700px] -translate-x-1/2 rounded-3xl p-4">
+              <div className="nav-dropdown-panel absolute left-1/2 top-full mt-4 w-[700px] -translate-x-1/2 rounded-3xl p-3">
                 <div className="grid grid-cols-2 gap-1.5">
-                  {SERVICES.map((service) => (
-                    <ServiceLink
-                      key={service.slug}
-                      service={service}
-                      onNavigate={closeAll}
-                      className="group flex items-center gap-3.5 rounded-2xl px-3.5 py-2.5 transition-all duration-200 hover:bg-[#F3F7FF] hover:shadow-xs"
-                    />
+                  {SERVICE_COLUMNS.map((column, columnIndex) => (
+                    <div key={columnIndex} className="space-y-1.5">
+                      {column.map((service) => (
+                        <ServiceLink
+                          key={service.slug}
+                          service={{ ...service, icon: <ServiceIcon /> }}
+                          onNavigate={closeAll}
+                          className="group flex items-center gap-3.5 rounded-2xl px-3.5 py-2 transition-all duration-200 hover:bg-[#F3F7FF] hover:shadow-xs"
+                        />
+                      ))}
+                    </div>
                   ))}
                 </div>
-                <div className="mt-3.5 flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0B2244] via-[#0E2C59] to-[#163F7A] px-5 py-3.5 text-white shadow-inner">
+                <div className="mt-2.5 flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0B2244] via-[#0E2C59] to-[#163F7A] px-5 py-2.5 text-white shadow-inner">
                   <span className="text-xs font-medium text-white/85">
                     Need a tailored retainer or advisory?
                   </span>
@@ -360,9 +313,37 @@ export default function Navbar() {
             )}
           </div>
 
-          <Link to="/industries" className={pathname === "/industries" ? activeLink : baseLink}>
-            Industries
-          </Link>
+          <div
+            className="relative"
+            onMouseEnter={() => hoverOpen("tools")}
+            onMouseLeave={hoverClose}
+          >
+            <button
+              type="button"
+              aria-expanded={openMenu === "tools"}
+              onClick={() => setOpenMenu((prev) => (prev === "tools" ? null : "tools"))}
+              className={`flex cursor-pointer items-center gap-1.5 ${
+                pathname.startsWith("/tools") || openMenu === "tools" ? activeLink : baseLink
+              }`}
+            >
+              Tools
+              <ChevronDown className={openMenu === "tools" ? "rotate-180" : ""} />
+            </button>
+            {openMenu === "tools" && (
+              <div className="nav-dropdown-panel absolute left-0 top-full mt-4 w-60 rounded-3xl p-2.5">
+                {TOOLS.map((tool) => (
+                  <Link
+                    key={tool.to}
+                    to={tool.to}
+                    onClick={closeAll}
+                    className="block rounded-2xl px-3.5 py-2.5 text-sm font-medium text-[#0E2C59] transition hover:bg-[#F3F7FF] hover:text-[#1B4E96]"
+                  >
+                    {tool.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* Resources Dropdown */}
           <div
@@ -473,10 +454,10 @@ export default function Navbar() {
           </button>
           {mobileSection === "services" && (
             <div className="space-y-1 rounded-2xl border border-slate-100 bg-[#F4F8FF] p-2.5">
-              {SERVICES.map((service) => (
+              {SERVICE_COLUMNS.flat().map((service) => (
                 <ServiceLink
                   key={service.slug}
-                  service={service}
+                  service={{ ...service, icon: <ServiceIcon /> }}
                   onNavigate={closeAll}
                   className="group flex items-center gap-3 rounded-xl px-2.5 py-2 transition hover:bg-white"
                 />
@@ -491,15 +472,29 @@ export default function Navbar() {
             </div>
           )}
 
-          <Link
-            to="/industries"
-            onClick={closeAll}
-            className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition ${
-              pathname === "/industries" ? "bg-[#E8F0FE] font-semibold text-[#1B4E96]" : "text-[#0E2C59] hover:bg-slate-50"
-            }`}
+          <button
+            type="button"
+            aria-expanded={mobileSection === "tools"}
+            onClick={() => setMobileSection((prev) => (prev === "tools" ? null : "tools"))}
+            className="flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium text-[#0E2C59] transition hover:bg-slate-50"
           >
-            Industries
-          </Link>
+            Tools
+            <ChevronDown className={mobileSection === "tools" ? "rotate-180" : ""} />
+          </button>
+          {mobileSection === "tools" && (
+            <div className="space-y-1 rounded-2xl border border-slate-100 bg-[#F4F8FF] p-2.5">
+              {TOOLS.map((tool) => (
+                <Link
+                  key={tool.to}
+                  to={tool.to}
+                  onClick={closeAll}
+                  className="block rounded-xl px-3 py-2 text-sm font-medium text-[#0E2C59] transition hover:bg-white"
+                >
+                  {tool.label}
+                </Link>
+              ))}
+            </div>
+          )}
 
           <button
             type="button"
